@@ -43,4 +43,42 @@ def them_vao_gio(ma_mon, so_luong):
         return False
 
     gio_hang[ma_mon] = tong_moi
-    return True
+    return True 
+    def xem_gio_hang():
+    if not gio_hang:
+        return {
+            "items": [],
+            "tam_tinh": 0,
+            "phi_dong_goi": 0,
+            "tong_tien": 0,
+        }
+
+    bang_gia = {item["ma"]: item for item in mon}
+    chi_tiet = []
+    tam_tinh = 0
+
+    for ma_mon, so_luong in gio_hang.items():
+        if so_luong <= 0 or ma_mon not in bang_gia:
+            continue
+        thong_tin = bang_gia[ma_mon]
+        thanh_tien = thong_tin["gia"] * so_luong
+        tam_tinh += thanh_tien
+        chi_tiet.append(
+            {
+                "ma": ma_mon,
+                "ten": thong_tin["ten"],
+                "gia": thong_tin["gia"],
+                "so_luong": so_luong,
+                "thanh_tien": thanh_tien,
+            }
+        )
+
+    phi_dong_goi = PHI_DONG_GOI if chi_tiet else 0
+    tong_tien = tam_tinh + phi_dong_goi
+
+    return {
+        "items": chi_tiet,
+        "tam_tinh": tam_tinh,
+        "phi_dong_goi": phi_dong_goi,
+        "tong_tien": tong_tien,
+    }
