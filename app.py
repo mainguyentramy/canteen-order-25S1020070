@@ -82,3 +82,26 @@ def them_vao_gio(ma_mon, so_luong):
         "phi_dong_goi": phi_dong_goi,
         "tong_tien": tong_tien,
     }
+    def thanh_toan(tien_khach_dua):
+    if not gio_hang:
+        return -1
+
+    bang_gia = {item["ma"]: item for item in mon}
+    tong_tien_mon = 0
+
+    for ma_mon, so_luong in gio_hang.items():
+        if ma_mon not in bang_gia or so_luong <= 0:
+            return -1
+        if so_luong > bang_gia[ma_mon]["con_lai"]:
+            return -1
+        tong_tien_mon += bang_gia[ma_mon]["gia"] * so_luong
+
+    so_tien_phai_tra = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < so_tien_phai_tra:
+        return -1
+
+    for ma_mon, so_luong in gio_hang.items():
+        bang_gia[ma_mon]["con_lai"] -= so_luong
+
+    gio_hang.clear()
+    return tien_khach_dua - so_tien_phai_tra
