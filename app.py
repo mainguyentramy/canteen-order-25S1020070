@@ -23,3 +23,24 @@ def thanh_toan(tien_khach_dua):
 
 if __name__ == "__main__":
     print("Đặt món căn tin")
+def them_vao_gio(ma_mon, so_luong):
+    if so_luong <= 0:
+        return False
+
+    mon_tim_thay = None
+    for item in mon:
+        if item["ma"] == ma_mon:
+            mon_tim_thay = item
+            break
+
+    if mon_tim_thay is None:
+        return False
+
+    so_luong_hien_tai = gio_hang.get(ma_mon, 0)
+    tong_moi = so_luong_hien_tai + so_luong
+
+    if tong_moi > mon_tim_thay["con_lai"]:
+        return False
+
+    gio_hang[ma_mon] = tong_moi
+    return True
